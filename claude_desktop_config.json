@@ -1,0 +1,19 @@
+{
+  "preferences": {
+    "coworkWebSearchEnabled": true,
+    "coworkScheduledTasksEnabled": true,
+    "ccdScheduledTasksEnabled": true
+  },
+  "mcpServers": {
+    "research-server": {
+      "command": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": ["D:\\personal\\Learn\\000 Agentic AI\\TSAI\\EAG V3\\Session 04 - MCP - The Tool Protocol\\Project\\src\\server.js"],
+      "env": {}
+    },
+    "research-server-deco": {
+      "command": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": ["D:\\personal\\Learn\\000 Agentic AI\\TSAI\\EAG V3\\Session 04 - MCP - The Tool Protocol\\Project\\src\\server_decorator.js"],
+      "env": {}
+    }
+  }
+}

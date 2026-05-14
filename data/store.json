@@ -1,0 +1,19 @@
+{
+  "tata_research": {
+    "ownership_summary": {
+      "value": {
+        "company": "Tata Sons Private Limited",
+        "chairman": "N. Chandrasekaran",
+        "trusts_stake": "~66%",
+        "sp_stake": "~18.3%",
+        "group_cos_stake": "~9%",
+        "others_stake": "~6.7%",
+        "tcs_stake": "71.74%",
+        "air_india_stake": "73.82%",
+        "tata_capital_stake": "92.83%",
+        "source_file": "data/tata_ownership.txt"
+      },
+      "updatedAt": "2026-05-03T08:58:19.137Z"
+    }
+  }
+}

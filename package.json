@@ -1,0 +1,20 @@
+{
+  "name": "mcp-research-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "fs-extra": "^11.3.4",
+    "node-fetch": "^3.3.2",
+    "fastmcp": "^4.0.1",
+    "zod": "^4.4.2"
+  },
+  "type": "module"
+}

@@ -1,0 +1,96 @@
+================================================================================
+  TATA SONS PRIVATE LIMITED — OWNERSHIP & CORPORATE DETAILS
+  Generated via MCP Server: research-server-deco  |  Tool: file_crud
+  Date: 2026-05-03
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+1. CORPORATE OVERVIEW
+────────────────────────────────────────────────────────────────────────────────
+Full Name        : Tata Sons Private Limited
+Type             : Private Limited Company (Holding & Promoter)
+Founded          : 1917
+Headquarters     : Bombay House, 24 Homi Mody Street, Mumbai 400 001, India
+Role             : Holding company and promoter of all Tata Group companies
+Group Revenue    : USD 150+ billion (aggregate, FY 2023–24)
+Subsidiaries     : 100+ operating companies across 150+ countries
+
+────────────────────────────────────────────────────────────────────────────────
+2. LEADERSHIP
+────────────────────────────────────────────────────────────────────────────────
+Executive Chairman : Natarajan (N.) Chandrasekaran
+  - Appointed     : January 2017 (re-appointment deferred, Feb 2026)
+  - Background    : 30 years at TCS, CEO & MD of TCS 2009–2017
+  - Also chairs   : Tata Steel, Tata Motors, Air India, Tata Power,
+                    Tata Consumer Products, Indian Hotels (Taj), and others
+
+Tata Trusts Chairman : Noel Tata (half-brother of the late Ratan Tata)
+  - Ratan Tata passed away on 9 October 2024
+
+────────────────────────────────────────────────────────────────────────────────
+3. SHAREHOLDING STRUCTURE
+────────────────────────────────────────────────────────────────────────────────
+Shareholder                         Stake (approx.)
+─────────────────────────────────── ───────────────
+Tata Trusts (charitable)            ~66.0%
+  ├─ Sir Dorabji Tata Trust         ~27.98%
+  ├─ Sir Ratan Tata Trust           ~23–24%
+  └─ Allied Tata Charitable Trusts  ~14–15%
+Shapoorji Pallonji (SP) Group       ~18.3%
+Tata Group Operating Companies      ~9.0%
+Individual & Other Shareholders     ~6.7%
+
+Key note: Tata Sons shares are NOT freely transferable. SP Group cannot
+exit or monetise its stake without Trusts' approval or a public listing.
+SP Group has had 18%+ of its stake mortgaged to various lenders.
+
+────────────────────────────────────────────────────────────────────────────────
+4. MAJOR SUBSIDIARIES (Tata Sons Direct / Indirect Stake)
+────────────────────────────────────────────────────────────────────────────────
+Company                         Stake          Sector
+──────────────────────────────  ─────────────  ───────────────────────────────
+Tata Consultancy Services       ~71.7%         IT Services (Largest listed co.)
+Air India                       ~73.82%        Aviation (acquired Jan 2022)
+Tata Capital                    ~92.83%        Financial Services
+Tata Projects                   ~73.25%        Infrastructure & Engineering
+Tata Advanced Systems           ~100%          Aerospace & Defence
+Tata Steel                      Indirect       Steel (Global)
+Tata Motors                     Indirect       Automobiles (Jaguar Land Rover)
+Tata Power                      Indirect       Energy / Renewables
+Tata Consumer Products          Indirect       FMCG (Tata Tea, Starbucks India)
+Indian Hotels (Taj)             Indirect       Hospitality
+Titan Company                   Indirect       Jewellery & Watches
+Tata Communications             Indirect       Telecom & Digital Services
+Tata Elxsi                      Indirect       Design & Technology Services
+Tralucent / BigBasket           Indirect       E-Commerce & Retail
+Tata 1mg                        Indirect       Healthtech
+
+────────────────────────────────────────────────────────────────────────────────
+5. GOVERNANCE STRUCTURE
+────────────────────────────────────────────────────────────────────────────────
+- Tata Trusts exercise dominant voting rights and strategic control
+- Private company: not listed on any stock exchange
+- The Articles of Association restrict share transfers without Trusts' consent
+- Tata Trusts are philanthropic entities (Sir Dorabji & Sir Ratan Tata Trusts)
+  with legally mandated objectives of charitable spending
+- ~65% of dividends from Tata Sons flow to charitable causes via the Trusts
+
+────────────────────────────────────────────────────────────────────────────────
+6. RECENT & ONGOING DEVELOPMENTS (as of May 2026)
+────────────────────────────────────────────────────────────────────────────────
+- Oct 2024 : Ratan Tata passes away; Noel Tata takes over Tata Trusts chair
+- 2024–25  : SP Group demands Tata Sons IPO/listing for liquidity
+- 2025     : Internal split at Tata Trusts — Noel Tata faction vs. Mehli Mistry
+             faction (Mistry family's long-running dispute surfaces again)
+- Feb 2026 : Tata Group defers decision on N. Chandrasekaran reappointment
+- Ongoing  : SP Group stake (~18.3%) heavily mortgaged; speculation about
+             potential sale to third parties including Reliance Industries
+
+────────────────────────────────────────────────────────────────────────────────
+Sources:
+  - Wikipedia: Tata Sons (en.wikipedia.org/wiki/Tata_Sons)
+  - Upstox Learning Center: Tata Group Holding Structure
+  - EnrichMoney: Tata Sons Power Struggle 2025
+  - Business Standard: Tata Group / N. Chandrasekaran reappointment
+  - Statista: Tata Sons shareholding structure 2024
+================================================================================

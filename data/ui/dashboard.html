@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Tata Sons — Ownership &amp; Corporate Structure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --ink:#0d0d0d; --paper:#f5f0e8; --accent:#c0392b; --accent2:#2c7be5;
+      --border:#0d0d0d; --card-bg:#fffdf7; --muted:#6b6b6b;
+      --mono:'DM Mono',monospace; --serif:'DM Serif Display',serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--paper);color:var(--ink);font-family:var(--mono);min-height:100vh}
+
+    /* ── masthead ── */
+    .masthead{background:var(--ink);color:var(--paper);padding:2.5rem 3rem 2rem;border-bottom:4px solid var(--accent)}
+    .masthead .eyebrow{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;opacity:.55}
+    .masthead h1{font-family:var(--serif);font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin-top:.3rem}
+    .masthead .meta{font-size:.7rem;opacity:.45;margin-top:.4rem}
+
+    /* ── kpi strip ── */
+    .kpi-strip{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(255,255,255,.12);margin-top:1.4rem}
+    .kpi{flex:1 1 140px;padding:.9rem 1.2rem;border-right:1px solid rgba(255,255,255,.12)}
+    .kpi:last-child{border-right:none}
+    .kpi-label{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;opacity:.5}
+    .kpi-value{display:block;font-family:var(--serif);font-size:1.3rem;margin-top:.15rem;color:var(--paper)}
+
+    /* ── grid ── */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.5rem;padding:2.5rem 3rem;max-width:1400px;margin:0 auto}
+
+    /* ── cards ── */
+    .card{background:var(--card-bg);border:2px solid var(--border);padding:1.5rem 1.75rem;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;animation:fadeUp .4s ease both}
+    .card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+    .card-title{font-family:var(--serif);font-size:1.2rem;border-bottom:1.5px solid var(--border);padding-bottom:.6rem;margin-bottom:1rem}
+    .card-body{font-size:.82rem;line-height:1.85;opacity:.85}
+    .item-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+    .item-list li{font-size:.78rem;padding:.4rem .65rem;border-left:3px solid var(--accent);background:rgba(192,57,43,.05);line-height:1.5}
+
+    /* ── chart card ── */
+    .card-chart{display:grid;grid-template-columns:1fr;gap:1rem;grid-column:span 1}
+    .chart-wrap{display:flex;justify-content:center;padding:.5rem 0}
+    .legend{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+    .legend li{display:flex;align-items:center;gap:.6rem;font-size:.75rem}
+    .legend li::before{content:'';width:12px;height:12px;border-radius:2px;flex-shrink:0;background:var(--dot)}
+    .leg-label{flex:1}
+    .leg-pct{font-weight:500;color:var(--accent)}
+
+    /* ── table card ── */
+    .card-table{grid-column:1/-1}
+    .table-scroll{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:.78rem}
+    th{text-align:left;padding:.55rem .8rem;background:var(--ink);color:var(--paper);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+    td{padding:.55rem .8rem;border-bottom:1px solid rgba(13,13,13,.1)}
+    tr:hover td{background:rgba(192,57,43,.04)}
+    .td-name{font-weight:500}
+    .td-stake{color:var(--accent);font-weight:600;white-space:nowrap}
+    .bar-track{background:#e8e3d8;border-radius:3px;height:8px;width:100%;min-width:80px}
+    .bar-fill{background:var(--accent);height:100%;border-radius:3px;transition:width .4s ease}
+
+    /* ── timeline ── */
+    .timeline{list-style:none;display:flex;flex-direction:column;gap:0}
+    .tl-item{display:flex;gap:1rem;padding:.6rem 0;border-bottom:1px dashed rgba(13,13,13,.12);font-size:.78rem}
+    .tl-item:last-child{border-bottom:none}
+    .tl-date{flex-shrink:0;width:5.5rem;color:var(--accent);font-weight:600;font-size:.72rem;padding-top:.08rem}
+    .tl-text{line-height:1.55;opacity:.85}
+
+    footer{padding:1.5rem 3rem;font-size:.68rem;opacity:.4;border-top:1px solid var(--border);text-align:center}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .card:nth-child(1){animation-delay:0ms}
+.card:nth-child(2){animation-delay:70ms}
+.card:nth-child(3){animation-delay:140ms}
+.card:nth-child(4){animation-delay:210ms}
+.card:nth-child(5){animation-delay:280ms}
+.card:nth-child(6){animation-delay:350ms}
+.card:nth-child(7){animation-delay:420ms}
+.card:nth-child(8){animation-delay:490ms}
+.card:nth-child(9){animation-delay:560ms}
+.card:nth-child(10){animation-delay:630ms}
+.card:nth-child(11){animation-delay:700ms}
+.card:nth-child(12){animation-delay:770ms}
+.card:nth-child(13){animation-delay:840ms}
+.card:nth-child(14){animation-delay:910ms}
+.card:nth-child(15){animation-delay:980ms}
+.card:nth-child(16){animation-delay:1050ms}
+.card:nth-child(17){animation-delay:1120ms}
+.card:nth-child(18){animation-delay:1190ms}
+.card:nth-child(19){animation-delay:1260ms}
+.card:nth-child(20){animation-delay:1330ms}
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <span class="eyebrow">Prefab Research Dashboard · MCP Server: research-server-deco</span>
+    <h1>Tata Sons — Ownership &amp; Corporate Structure</h1>
+    <p class="meta">Generated Sun, 03 May 2026 08:58:19 GMT · Tool: push_to_prefab_ui</p>
+    
+  <div class="kpi-strip">
+    
+    <div class="kpi">
+      <span class="kpi-label">Type</span>
+      <span class="kpi-value">Private Ltd.</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Founded</span>
+      <span class="kpi-value">1917</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Chairman</span>
+      <span class="kpi-value">N. Chandrasekaran</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Group Revenue</span>
+      <span class="kpi-value">$150B+</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Subsidiaries</span>
+      <span class="kpi-value">100+</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Trust Control</span>
+      <span class="kpi-value">~66%</span>
+    </div>
+  </div>
+  </header>
+  <main class="grid">
+    <section class="card">
+      <h2 class="card-title">Corporate Overview</h2>
+      <p class="card-body">Tata Sons Private Limited is the principal investment holding company and promoter of Tata Group. Founded in 1917 and headquartered at Bombay House, Mumbai, it sits atop a conglomerate spanning 150+ countries with aggregate revenues exceeding USD 150 billion. The company is privately held; its shares are not freely transferable and it is not listed on any stock exchange.</p>
+    </section>
+
+    <section class="card card-chart">
+      <h2 class="card-title">Shareholding Structure</h2>
+      <div class="chart-wrap"><canvas id="pie1" width="300" height="300"></canvas></div>
+      <ul class="legend">
+        
+        <li style="--dot:#c0392b">
+          <span class="leg-label">Tata Trusts</span>
+          <span class="leg-pct">66%</span>
+        </li>
+        <li style="--dot:#2c7be5">
+          <span class="leg-label">Shapoorji Pallonji</span>
+          <span class="leg-pct">18.3%</span>
+        </li>
+        <li style="--dot:#27ae60">
+          <span class="leg-label">Tata Group Cos.</span>
+          <span class="leg-pct">9%</span>
+        </li>
+        <li style="--dot:#f39c12">
+          <span class="leg-label">Others</span>
+          <span class="leg-pct">6.7%</span>
+        </li>
+      </ul>
+      <script>
+        (function(){
+          const ctx = document.getElementById("pie1").getContext("2d");
+          new Chart(ctx,{
+            type:"doughnut",
+            data:{
+              labels:["Tata Trusts","Shapoorji Pallonji","Tata Group Cos.","Others"],
+              datasets:[{
+                data:[66,18.3,9,6.7],
+                backgroundColor:["#c0392b","#2c7be5","#27ae60","#f39c12"],
+                borderColor:"#0d0d0d", borderWidth:2, hoverOffset:8
+              }]
+            },
+            options:{plugins:{legend:{display:false}},cutout:"55%"}
+          });
+        })();
+      </script>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Tata Trusts Breakdown (~66%)</h2>
+      <ul class="item-list"><li>Sir Dorabji Tata Trust — ~27.98% of Tata Sons</li><li>Sir Ratan Tata Trust — ~23–24% of Tata Sons</li><li>Allied Charitable Trusts — ~14–15% of Tata Sons</li><li>~65% of all Tata Sons dividends flow to charitable causes via the Trusts</li><li>Trusts have legally mandated philanthropic spending obligations</li><li>Trusts exercise dominant voting rights; strategic veto on major decisions</li></ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Shapoorji Pallonji Group (~18.3%)</h2>
+      <ul class="item-list"><li>Single largest non-Trust shareholder in Tata Sons</li><li>Stake built over decades; Cyrus Mistry (SP family) was Tata Sons chairman 2012–2016</li><li>SP Group cannot exit without Trusts' approval or a public listing</li><li>18%+ of stake is reported to be mortgaged to various lenders</li><li>SP Group has been demanding Tata Sons IPO for liquidity since 2020</li><li>Possible sale to Reliance Industries or other third party being discussed (2025–26)</li></ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Leadership</h2>
+      <ul class="item-list"><li>Executive Chairman: N. (Natarajan) Chandrasekaran — since Jan 2017</li><li>Background: 30 years at TCS, CEO &amp; MD of TCS 2009–2017</li><li>Also chairs: Tata Steel, Tata Motors, Air India, Tata Power, Tata Consumer Products, Indian Hotels</li><li>Tata Trusts Chairman: Noel Tata (took over after Ratan Tata's death, Oct 2024)</li><li>Ratan Tata: Legendary former chairman; passed away 9 October 2024</li><li>Feb 2026: Decision on Chandrasekaran reappointment deferred by board</li></ul>
+    </section>
+
+    <section class="card card-table">
+      <h2 class="card-title">Key Subsidiaries &amp; Direct Stakes</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Company</th><th>Stake</th><th>Sector</th><th>Visual</th></tr></thead>
+          <tbody>
+        <tr>
+          <td class="td-name">Tata Consultancy Services (TCS)</td>
+          <td class="td-stake">71.74%</td>
+          <td class="td-sector">IT Services</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:71.74%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Air India</td>
+          <td class="td-stake">73.82%</td>
+          <td class="td-sector">Aviation</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:73.82%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Capital</td>
+          <td class="td-stake">92.83%</td>
+          <td class="td-sector">Financial Services</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:92.83%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Projects</td>
+          <td class="td-stake">73.25%</td>
+          <td class="td-sector">Infrastructure</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:73.25%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Advanced Systems</td>
+          <td class="td-stake">100%</td>
+          <td class="td-sector">Aerospace &amp; Defence</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Steel</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Steel (Global)</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Motors (+ Jaguar Land Rover)</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Automobiles</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Power</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Energy / Renewables</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Consumer Products</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">FMCG</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Indian Hotels (Taj)</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Hospitality</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Titan Company</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Jewellery &amp; Watches</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Communications</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Telecom &amp; Digital</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata Elxsi</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Design &amp; Technology</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">BigBasket</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">E-Commerce / Retail</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr>
+        <tr>
+          <td class="td-name">Tata 1mg</td>
+          <td class="td-stake">Indirect</td>
+          <td class="td-sector">Healthtech</td>
+          <td class="td-bar">
+            <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          </td>
+        </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Governance Notes</h2>
+      <ul class="item-list"><li>Tata Sons Articles of Association restrict share transfers without Trusts' consent</li><li>Tata Sons is a private company — NOT listed on any stock exchange</li><li>Mandatory listing requirement (RBI NBFC rule) remains a legal flashpoint with SP Group</li><li>Board composition reflects Trust dominance — majority of directors are Trust nominees</li><li>Statutory auditors: B S R &amp; Co. LLP (KPMG affiliate)</li></ul>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Key Events Timeline</h2>
+      <ul class="timeline">
+        
+        <li class="tl-item">
+          <span class="tl-date">1917</span>
+          <span class="tl-text">Tata Sons incorporated as the group's principal holding entity.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">2012</span>
+          <span class="tl-text">Cyrus Mistry (Shapoorji Pallonji family) appointed Tata Sons chairman.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">Oct 2016</span>
+          <span class="tl-text">Cyrus Mistry ousted; Ratan Tata returns as interim chairman.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">Jan 2017</span>
+          <span class="tl-text">N. Chandrasekaran appointed Executive Chairman of Tata Sons.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">2020</span>
+          <span class="tl-text">SP Group publicly demands Tata Sons IPO after debt crisis.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">Jan 2022</span>
+          <span class="tl-text">Tata Sons acquires Air India from government for ~₹18,000 cr.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">Oct 2024</span>
+          <span class="tl-text">Ratan Tata passes away. Noel Tata becomes Tata Trusts chairman.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">2025</span>
+          <span class="tl-text">Internal split at Tata Trusts: Noel Tata vs. Mehli Mistry factions.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">Feb 2026</span>
+          <span class="tl-text">Tata board defers decision on Chandrasekaran reappointment.</span>
+        </li>
+        <li class="tl-item">
+          <span class="tl-date">2026</span>
+          <span class="tl-text">SP Group stake sale / Tata Sons listing talks continue actively.</span>
+        </li>
+      </ul>
+    </section></main>
+  <footer>Powered by MCP Research Server (fastmcp / decorator pattern) · research-server-deco · Prefab UI Transport</footer>
+</body>
+</html>

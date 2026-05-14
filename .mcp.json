@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "research-server-deco": {
+      "command": "node",
+      "args": [
+        "D:\\personal\\Learn\\000 Agentic AI\\TSAI\\EAG V3\\Session 04 - MCP - The Tool Protocol\\Project\\src\\server_decorator.js"
+      ],
+      "env": {}
+    }
+  }
+}

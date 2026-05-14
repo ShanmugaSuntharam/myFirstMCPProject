@@ -1,0 +1,2 @@
+fastmcp>=0.1.0
+prefab-ui>=0.1.0
